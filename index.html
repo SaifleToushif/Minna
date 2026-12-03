@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Minna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- ENVELOPE -->
+<section id="envelope-screen" class="screen active">
+  <p class="env-hint">Something is waiting for you, Minna</p>
+  <button id="envelope" class="envelope" aria-label="Open the envelope">
+    <span class="env-back"></span>
+    <span class="env-letter"></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="seal">&#10084;</span>
+  </button>
+  <p class="env-tap">Tap the heart to open</p>
+</section>
+
+<!-- STORY -->
+<main id="story" class="hidden">
+  <div class="progress"><span id="bar"></span></div>
+  <div id="stage"></div>
+</main>
+
+<audio id="bgm" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+:root{
+  --blush:#ffe3ec;
+  --rose:#ff8fb1;
+  --deep:#e0457b;
+  --berry:#a31d54;
+  --cream:#fff6f9;
+  --ink:#6b2142;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Quicksand',system-ui,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at 20% 10%,#fff0f5 0,#ffd3e2 45%,#ffb6cf 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+.hidden{display:none !important}
+
+/* floating petals */
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-40px;font-size:18px;opacity:.7;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+.screen{position:relative;z-index:1;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.screen.active{display:flex}
+
+/* envelope */
+.env-hint{font-family:'Dancing Script',cursive;font-size:2.1rem;color:var(--berry);margin-bottom:34px}
+.env-tap{margin-top:30px;color:var(--deep);font-weight:500;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.envelope{position:relative;width:min(300px,80vw);height:200px;border:0;background:none;cursor:pointer;perspective:800px}
+.env-back{position:absolute;inset:0;background:var(--rose);border-radius:10px;box-shadow:0 18px 40px rgba(163,29,84,.25)}
+.env-letter{position:absolute;left:12%;right:12%;top:8%;height:80%;background:var(--cream);border-radius:6px;transition:transform .9s .35s ease}
+.env-front{position:absolute;inset:0;border-radius:10px;background:
+  linear-gradient(to top right,transparent 49%,#ff7aa2 50%) left/50% 100% no-repeat,
+  linear-gradient(to top left,transparent 49%,#ff7aa2 50%) right/50% 100% no-repeat;}
+.env-flap{position:absolute;left:0;right:0;top:0;height:60%;background:var(--deep);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff5c8d,#b3123f);color:#fff;font-size:26px;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.3);animation:beat 1.3s infinite;transition:opacity .3s}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.14)}}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-letter{transform:translateY(-90px)}
+.envelope.open .seal{opacity:0}
+
+/* story */
+#story{position:relative;z-index:1;min-height:100vh}
+.progress{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.5);z-index:5}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--deep));transition:width .5s}
+
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;animation:turn .9s ease both;transform-origin:left center}
+@keyframes turn{from{opacity:0;transform:perspective(1200px) rotateY(-70deg)}to{opacity:1;transform:none}}
+.card{width:min(460px,100%);background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border-radius:26px;padding:20px;
+  box-shadow:0 24px 60px rgba(163,29,84,.22);text-align:center}
+.frame{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(163,29,84,.18);border:6px solid #fff}
+.frame img,.frame video{display:block;width:100%;max-height:56vh;object-fit:cover}
+.title{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--berry);margin:18px 0 8px;line-height:1.15}
+.text{font-size:1.02rem;line-height:1.65;margin-bottom:8px}
+.question{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--deep);margin:16px 0 14px;line-height:1.2}
+.btns{position:relative;display:flex;gap:14px;justify-content:center;min-height:54px}
+button.yes,button.no{font:600 1.05rem 'Quicksand',sans-serif;border:0;border-radius:999px;padding:13px 34px;cursor:pointer}
+button.yes{background:linear-gradient(135deg,#ff6b9b,#e0457b);color:#fff;box-shadow:0 8px 18px rgba(224,69,123,.4)}
+button.yes:active{transform:scale(.96)}
+button.no{background:#fff;color:var(--deep);border:2px solid var(--rose)}
+button.no.runner{position:fixed;z-index:50;transition:left .25s,top .25s}
+.toast{margin-top:12px;min-height:24px;font-weight:600;color:var(--berry);font-size:.95rem}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* cover + finale */
+.big{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,9vw,3.6rem);color:var(--berry);line-height:1.1}
+.sub{margin-top:12px;font-size:1.05rem;line-height:1.7}
+.years{display:inline-block;margin-top:16px;padding:8px 20px;border-radius:999px;background:var(--blush);color:var(--berry);font-weight:600}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:40}
+.burst i{position:absolute;font-style:normal;animation:pop 2.6s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .page{animation:none}.petal{display:none}.seal,.env-tap{animation:none}
+}
