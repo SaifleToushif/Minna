@@ -14,7 +14,7 @@ const PAGES = [
   {img:'pearls.jpg', title:'My forever Minna', text:'Pearls in your ears, love in your eyes. Since 2018 you have been my favourite person, and nothing has changed.', q:'Will you stay mine, always?'},
   {finale:true}
 ];
-const NO_MSGS = ['Sorry, that button is broken. Only love works here.','Bht acha try ki, Meri jaan.','Hehe, Tumko toh mera wala button try krna chahiye.','No is on holiday today.','Try the pink one.'];
+const NO_MSGS = ['Meri jaan, dil toh Yes keh raha hai na? 💖','Bht acha try ki, meri jaan. Ab Yes dabao na!','Hehe, mera wala button try karo, meri jaan.','No aaj chhutti par hai. Pink wala button dabao!','Meri jaan, surprise ke liye Yes pe click karo.'];
 const stage=document.getElementById('stage'), bar=document.getElementById('bar');
 let cur=0;
 
@@ -46,7 +46,7 @@ function render(i){
     inner=`<div class="card"><div class="big">Happy Anniversary,<br>my Minna</div>
       <p class="sub">5th December<br>Together since 2018, and still falling for you.</p>
       <span class="years">Tap Yes to begin</span>
-      <div class="question">Ready for a little surprise?</div>
+      <div class="question">Meri jaan, ek chhote se surprise ke liye ready?</div>
       <div class="btns"><button class="yes">Yes</button><button class="no">No</button></div><div class="toast"></div></div>`;
   } else if(p.finale){
     inner=`<div class="card"><div class="big">Will you keep choosing me, forever?</div>
@@ -65,13 +65,30 @@ function render(i){
     if(p.finale){celebrate();stage.querySelector('.card').innerHTML=`<div class="big">Happy Anniversary,<br>my Minna</div><p class="sub">I love you today, tomorrow and always.<br>Forever yours,<br><b>Saif</b></p>`;bar.style.width='100%';}
     else render(i+1);
   });
-  if(p.tricky) makeRunner(no,yes); else
+  if(p.tricky) makeRunner(no,yes,toast); else
     no.addEventListener('click',()=>{toast.textContent=NO_MSGS[Math.random()*NO_MSGS.length|0];no.classList.remove('shake');void no.offsetWidth;no.classList.add('shake');});
 }
 
-function makeRunner(no,yes){
+function makeRunner(no,yes,toast){
+  let attempts=0;
+  let lastAttemptAt=0;
   const run=e=>{
     e.preventDefault();
+    const now=Date.now();
+    if(e.type==='pointerdown' && now-lastAttemptAt>250){
+      attempts++;
+      lastAttemptAt=now;
+      if(attempts>=4){
+        toast.textContent='Bas ho gaya, meri jaan! Ab toh Yes pe click kar de, meri jaan. 💖';
+        no.classList.remove('runner');
+        no.style.left='';
+        no.style.top='';
+        no.style.width='';
+        no.removeEventListener('pointerdown',run);
+        no.removeEventListener('mouseenter',run);
+        return;
+      }
+    }
     const r=no.getBoundingClientRect();
     no.style.width=r.width+'px';
     no.classList.add('runner');
@@ -83,7 +100,6 @@ function makeRunner(no,yes){
   };
   no.addEventListener('pointerdown',run);
   no.addEventListener('mouseenter',run);
-  no.addEventListener('touchstart',run,{passive:false});
   no.addEventListener('click',e=>e.preventDefault());
 }
 
