@@ -33,11 +33,14 @@ let spotifyFallbackUsed=false;
 function showSpotifyFallback(){
   if(songController||songEmbed.querySelector('iframe')) return;
   spotifyFallbackUsed=true;
-  songEmbed.innerHTML='<iframe title="Tera Mera Hai Pyar Amar audio player" src="https://open.spotify.com/embed/track/6ccO3AdRs3A47ICAivRxnA?theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+  songEmbed.innerHTML='<iframe title="Tera Mera Hai Pyar Amar audio player" src="https://open.spotify.com/embed/track/6ccO3AdRs3A47ICAivRxnA?theme=0&amp;t=145" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
 }
 window.onSpotifyIframeApiReady=IFrameAPI=>{
   if(spotifyFallbackUsed) return;
-  IFrameAPI.createController(songEmbed,{width:'100%',height:80,uri:'spotify:track:6ccO3AdRs3A47ICAivRxnA'},controller=>{songController=controller;});
+  IFrameAPI.createController(songEmbed,{width:'100%',height:80,uri:'spotify:track:6ccO3AdRs3A47ICAivRxnA'},controller=>{
+    songController=controller;
+    controller.loadEntity('spotify:track:6ccO3AdRs3A47ICAivRxnA',false,145);
+  });
 };
 const spotifyApi=document.createElement('script');
 spotifyApi.src='https://open.spotify.com/embed/iframe-api/v1';
@@ -74,7 +77,7 @@ function render(i){
   } else if(p.game){
     inner=`<div class="card game-card">
       <div class="title">One last little challenge</div>
-      <p class="text game-intro">A message Saif wrote straight from his heart is waiting at the end. Help the red bus find the exit, and it is yours to read.</p>
+      <p class="text game-intro">A heartfelt message is waiting at the end. Clear the parking lane and guide the red bus to the exit to unlock it.</p>
       <div class="parking-heading"><span>Parking puzzle</span><span class="move-count">Moves: <b>0</b></span></div>
       <div class="parking-grid" role="group" aria-label="Bus parking puzzle"></div>
       <p class="game-status" role="status">Tap a bus to select it, then use the arrows to move it along its lane. Clear the red bus's path to the exit.</p>
@@ -84,7 +87,7 @@ function render(i){
         <button type="button" data-direction="down" aria-label="Move down">↓</button>
         <button type="button" data-direction="right" aria-label="Move right">→</button>
       </div>
-      <button type="button" class="read-message" hidden>Read Saif's message</button>
+      <button type="button" class="read-message" hidden>Open the final message</button>
     </div>`;
   } else {
     inner=`<div class="card"><div class="frame">${mediaHTML(p)}</div>
@@ -112,8 +115,11 @@ function setupParkingPuzzle(pageIndex){
   const cars=[
     {id:'love-bus',label:'LOVE',axis:'h',row:2,col:0,len:2,color:'love-bus'},
     {id:'blue-bus',label:'BUS',axis:'v',row:1,col:2,len:2,color:'blue-bus'},
-    {id:'pink-bus',label:'MINNA',axis:'h',row:0,col:1,len:2,color:'pink-bus'},
-    {id:'green-bus',label:'BUS',axis:'v',row:1,col:4,len:2,color:'green-bus'}
+    {id:'pink-bus',label:'BUS',axis:'h',row:0,col:1,len:2,color:'pink-bus'},
+    {id:'green-bus',label:'BUS',axis:'v',row:0,col:4,len:2,color:'green-bus'},
+    {id:'yellow-bus',label:'BUS',axis:'h',row:4,col:3,len:2,color:'yellow-bus'},
+    {id:'purple-bus',label:'BUS',axis:'v',row:2,col:5,len:2,color:'purple-bus'},
+    {id:'orange-bus',label:'BUS',axis:'v',row:2,col:3,len:2,color:'orange-bus'}
   ];
   let selectedId=null, moves=0, complete=false;
 
@@ -162,7 +168,7 @@ function setupParkingPuzzle(pageIndex){
           complete=true;
           moves++;
           moveCount.textContent=String(moves);
-          status.textContent='You did it, Minna! The way is clear, and Saif’s message is waiting for you. 💗';
+          status.textContent='You did it! The path is clear. The final message is ready. 💗';
           readMessage.hidden=false;
           drawBoard();
           return;

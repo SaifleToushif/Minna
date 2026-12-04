@@ -89,6 +89,9 @@ button.no.runner{position:fixed;z-index:50;transition:left .25s,top .25s}
 .blue-bus{background:linear-gradient(145deg,#7eb4d6,#4b83ae)}
 .pink-bus{background:linear-gradient(145deg,#e5a1bb,#c66b91)}
 .green-bus{background:linear-gradient(145deg,#96c5a2,#5c9a72)}
+.yellow-bus{background:linear-gradient(145deg,#e9bd68,#bf892d)}
+.purple-bus{background:linear-gradient(145deg,#b594cb,#805a9f)}
+.orange-bus{background:linear-gradient(145deg,#f0a06e,#ce7043)}
 .parking-grid::after{content:'EXIT  →';position:absolute;right:-1px;top:calc(50% - 12px);transform:translateX(100%);padding:4px 0 4px 8px;color:var(--berry);font-size:.68rem;font-weight:700;white-space:nowrap}
 .game-status{min-height:42px;margin:12px auto 4px;max-width:360px;font-size:.91rem;line-height:1.45;color:var(--berry);font-weight:600}
 .parking-controls{display:grid;grid-template-columns:repeat(4,48px);justify-content:center;gap:8px;margin:8px auto 12px}
