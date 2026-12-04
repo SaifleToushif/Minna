@@ -30,6 +30,8 @@ const env=document.getElementById('envelope');
 const songEmbed=document.getElementById('song-embed');
 let songController=null;
 let spotifyFallbackUsed=false;
+const SONG_URI='spotify:track:6ccO3AdRs3A47ICAivRxnA';
+const SONG_MIDPOINT_SECONDS=145;
 function showSpotifyFallback(){
   if(songController||songEmbed.querySelector('iframe')) return;
   spotifyFallbackUsed=true;
@@ -37,9 +39,23 @@ function showSpotifyFallback(){
 }
 window.onSpotifyIframeApiReady=IFrameAPI=>{
   if(spotifyFallbackUsed) return;
-  IFrameAPI.createController(songEmbed,{width:'100%',height:80,uri:'spotify:track:6ccO3AdRs3A47ICAivRxnA'},controller=>{
+  IFrameAPI.createController(songEmbed,{width:'100%',height:80,uri:SONG_URI},controller=>{
     songController=controller;
-    controller.loadEntity('spotify:track:6ccO3AdRs3A47ICAivRxnA',false,145);
+    controller.loadEntity(SONG_URI,false,SONG_MIDPOINT_SECONDS);
+    let replayPending=false;
+    let restartingSong=false;
+    controller.addListener('playback_update',event=>{
+      const {playingURI,position,duration,isPaused,isBuffering}=event.data;
+      if(playingURI!==SONG_URI||!duration) return;
+      if(position>=duration-1500) replayPending=true;
+      if(replayPending&&isPaused&&!isBuffering&&!restartingSong){
+        replayPending=false;
+        restartingSong=true;
+        controller.loadEntity(SONG_URI,false,SONG_MIDPOINT_SECONDS);
+        controller.play();
+        setTimeout(()=>{restartingSong=false;},3000);
+      }
+    });
   });
 };
 const spotifyApi=document.createElement('script');
