@@ -1,7 +1,7 @@
 const PAGES = [
   {cover:true},
   {img:'school.jpg', title:'Little Minna', text:'Long before I knew you only your Height is still same as before, the world already had this smile in it. I am so glad it found its way to me.', q:'Can I say this smile was meant for me?'},
-  {img:'henna.jpg', title:'Shy cheeks, henna hands', text:'Mari Jaan, you hide your face and I fall again. Every single time.', q:'Tumko pata hai kya sunder dikhti hai tum itni mst?'},
+  {img:'henna.jpg', title:'Shy cheeks, henna hands', text:'Meri Jaan, you hide your face and I fall again. Every single time.', q:'Tumko pata hai kya sunder dikhti hai tum itni mst?'},
   {img:'celebration.jpg', title:'My colourful girl', text:'Pink, yellow, and you lost in the music. The whole room was blurry except you.', q:'Be honest: am I your favourite person in the whole world?', tricky:true},
   {video:'clip1.mp4', poster:'clip1.jpg', title:'A moving memory', text:'Some moments are too sweet for a still photo, Kuchu Kuchu. So I kept this one alive.', q:'Will you watch this again and smile?'},
   {img:'mirror.jpg', title:'Us, Dekh kya lagte hai humlog meri jaan', text:'Me standing close, you hiding behind the phone itni choti see hai ki chup jati  hai tum. This is my favourite place to be.', q:'Can I stand this close to you forever?'},
@@ -10,7 +10,7 @@ const PAGES = [
   {img:'dinner.jpg', title:'Dinner, you and me', text:'Good food is nice. Your head on my shoulder is better.', q:'Another dinner date soon?'},
   {img:'pinkoutfit.jpg', title:'Pretty in pink', text:'Red lips, a side glance, and I forget what I was saying. Again.', q:'Will you always look at me like this?'},
   {video:'clip3.mp4', poster:'clip3.jpg', title:'Just us being us', text:'No filters needed. This is the Minna I love most.', q:'Are we the cutest couple ever?'},
-  {img:'boat.jpg', title:'Wind in your hair', text:'Water, sky, a red rose, and you. I would sail anywhere with you, Mari Jaan.', q:'Do you admit I am right about almost everything?', tricky:true},
+  {img:'boat.jpg', title:'Wind in your hair', text:'Water, sky, a red rose, and you. I would sail anywhere with you, Meri Jaan.', q:'Do you admit I am right about almost everything?', tricky:true},
   {img:'pearls.jpg', title:'My forever Minna', text:'Pearls in your ears, love in your eyes. Since 2018 you have been my favourite person, and nothing has changed.', q:'Will you stay mine, always?'},
   {game:true},
   {finale:true}
@@ -27,7 +27,12 @@ setInterval(()=>{const p=document.createElement('span');p.className='petal';p.te
 
 /* envelope */
 const env=document.getElementById('envelope');
+const loveSong=document.getElementById('love-song');
+function startLoveSong(){
+  loveSong.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), 'https://www.youtube-nocookie.com');
+}
 env.addEventListener('click',()=>{
+  startLoveSong();
   env.classList.add('open');
   setTimeout(()=>{document.getElementById('envelope-screen').classList.remove('active');
     document.getElementById('story').classList.remove('hidden');render(0);},1500);
@@ -51,7 +56,7 @@ function render(i){
       <div class="btns"><button class="yes">Yes</button><button class="no">No</button></div><div class="toast"></div></div>`;
   } else if(p.finale){
     inner=`<div class="card"><div class="big">Will you keep choosing me, forever?</div>
-      <p class="sub">Every year with you is my favourite one, Minna, Mari Jaan, Kuchu Puchu, Sunululu. Whatever name I call you, it always means the same: my whole heart.</p>
+      <p class="sub">Every year with you is my favourite one, Minna, Meri Jaan, Kuchu Puchu, Sunululu. Whatever name I call you, it always means the same: my whole heart.</p>
       <div class="btns"><button class="yes">Yes, forever</button><button class="no">No</button></div><div class="toast"></div></div>`;
   } else if(p.game){
     inner=`<div class="card game-card">
