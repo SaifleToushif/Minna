@@ -10,11 +10,11 @@ const PAGES = [
   {img:'dinner.jpg', title:'Dinner, you and me', text:'Good food is nice. Your head on my shoulder is better.', q:'Another dinner date soon?'},
   {img:'pinkoutfit.jpg', title:'Pretty in pink', text:'Red lips, a side glance, and I forget what I was saying. Again.', q:'Will you always look at me like this?'},
   {video:'clip3.mp4', poster:'clip3.jpg', title:'Just us being us', text:'No filters needed. This is the Minna I love most.', q:'Are we the cutest couple ever?'},
-  {img:'boat.jpg', title:'Wind in your hair', text:'Water, sky, a red rose, and you. I would sail anywhere with you, Mary Jan.', q:'Do you admit I am right about almost everything?', tricky:true},
+  {img:'boat.jpg', title:'Wind in your hair', text:'Water, sky, a red rose, and you. I would sail anywhere with you, Mari Jaan.', q:'Do you admit I am right about almost everything?', tricky:true},
   {img:'pearls.jpg', title:'My forever Minna', text:'Pearls in your ears, love in your eyes. Since 2018 you have been my favourite person, and nothing has changed.', q:'Will you stay mine, always?'},
   {finale:true}
 ];
-const NO_MSGS = ['Sorry, that button is broken. Only love works here.','Nice try, Minna.','Hehe, wrong button.','No is on holiday today.','Try the pink one.'];
+const NO_MSGS = ['Sorry, that button is broken. Only love works here.','Bht acha try ki, Meri jaan.','Hehe, Tumko toh mera wala button try krna chahiye.','No is on holiday today.','Try the pink one.'];
 const stage=document.getElementById('stage'), bar=document.getElementById('bar');
 let cur=0;
 
@@ -62,7 +62,7 @@ function render(i){
   window.scrollTo({top:0});
   const yes=stage.querySelector('.yes'), no=stage.querySelector('.no'), toast=stage.querySelector('.toast');
   yes.addEventListener('click',()=>{
-    if(p.finale){celebrate();stage.querySelector('.card').innerHTML=`<div class="big">Happy Anniversary,<br>my Minna</div><p class="sub">I love you today, tomorrow and always.<br>Forever yours,<br><b>Saf</b></p>`;bar.style.width='100%';}
+    if(p.finale){celebrate();stage.querySelector('.card').innerHTML=`<div class="big">Happy Anniversary,<br>my Minna</div><p class="sub">I love you today, tomorrow and always.<br>Forever yours,<br><b>Saif</b></p>`;bar.style.width='100%';}
     else render(i+1);
   });
   if(p.tricky) makeRunner(no,yes); else
