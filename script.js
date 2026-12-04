@@ -27,12 +27,25 @@ setInterval(()=>{const p=document.createElement('span');p.className='petal';p.te
 
 /* envelope */
 const env=document.getElementById('envelope');
-const loveSong=document.getElementById('love-song');
-function startLoveSong(){
-  loveSong.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), 'https://www.youtube-nocookie.com');
+const songEmbed=document.getElementById('song-embed');
+let songController=null;
+let spotifyFallbackUsed=false;
+function showSpotifyFallback(){
+  if(songController||songEmbed.querySelector('iframe')) return;
+  spotifyFallbackUsed=true;
+  songEmbed.innerHTML='<iframe title="Tera Mera Hai Pyar Amar audio player" src="https://open.spotify.com/embed/track/6ccO3AdRs3A47ICAivRxnA?theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
 }
+window.onSpotifyIframeApiReady=IFrameAPI=>{
+  if(spotifyFallbackUsed) return;
+  IFrameAPI.createController(songEmbed,{width:'100%',height:80,uri:'spotify:track:6ccO3AdRs3A47ICAivRxnA'},controller=>{songController=controller;});
+};
+const spotifyApi=document.createElement('script');
+spotifyApi.src='https://open.spotify.com/embed/iframe-api/v1';
+spotifyApi.async=true;
+document.body.appendChild(spotifyApi);
+setTimeout(showSpotifyFallback,8000);
 env.addEventListener('click',()=>{
-  startLoveSong();
+  if(songController) songController.play();
   env.classList.add('open');
   setTimeout(()=>{document.getElementById('envelope-screen').classList.remove('active');
     document.getElementById('story').classList.remove('hidden');render(0);},1500);
