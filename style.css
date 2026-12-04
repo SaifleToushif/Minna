@@ -70,6 +70,30 @@ button.no.runner{position:fixed;z-index:50;transition:left .25s,top .25s}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
+/* parking game */
+.game-card{width:min(460px,100%)}
+.game-card .title{margin-top:4px}
+.game-intro{margin:0 auto 16px;max-width:380px}
+.parking-heading{display:flex;justify-content:space-between;align-items:center;margin:0 auto 8px;max-width:360px;font-weight:600;color:var(--berry)}
+.move-count{font-size:.9rem;color:var(--ink)}
+.parking-grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:5px;width:min(calc(100% - 42px),318px);aspect-ratio:1;margin:0 auto;background:#f5c8d9;border:6px solid #f5c8d9;border-radius:16px;overflow:visible}
+.parking-cell{z-index:0;border-radius:6px;background:rgba(255,255,255,.55)}
+.parking-bus{z-index:1;min-width:0;min-height:0;border:2px solid rgba(255,255,255,.8);border-radius:9px;color:#fff;font:700 .68rem 'Quicksand',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 8px rgba(107,33,66,.18);transition:filter .15s,transform .15s}
+.parking-bus:hover{filter:brightness(1.05)}
+.parking-bus.selected{outline:3px solid var(--berry);outline-offset:1px;z-index:2}
+.love-bus{background:linear-gradient(145deg,#fa7195,#d92869)}
+.blue-bus{background:linear-gradient(145deg,#7eb4d6,#4b83ae)}
+.pink-bus{background:linear-gradient(145deg,#e5a1bb,#c66b91)}
+.green-bus{background:linear-gradient(145deg,#96c5a2,#5c9a72)}
+.parking-grid::after{content:'EXIT  →';position:absolute;right:-1px;top:calc(50% - 12px);transform:translateX(100%);padding:4px 0 4px 8px;color:var(--berry);font-size:.68rem;font-weight:700;white-space:nowrap}
+.game-status{min-height:42px;margin:12px auto 4px;max-width:360px;font-size:.91rem;line-height:1.45;color:var(--berry);font-weight:600}
+.parking-controls{display:grid;grid-template-columns:repeat(4,48px);justify-content:center;gap:8px;margin:8px auto 12px}
+.parking-controls button{height:44px;border:1px solid var(--rose);border-radius:13px;background:#fff;color:var(--berry);font-size:1.35rem;font-weight:700;cursor:pointer;box-shadow:0 3px 8px rgba(163,29,84,.12)}
+.parking-controls button:active{transform:scale(.94)}
+.read-message{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(135deg,#ff6b9b,#e0457b);color:#fff;font:600 1rem 'Quicksand',sans-serif;box-shadow:0 8px 18px rgba(224,69,123,.3);cursor:pointer}
+.read-message[hidden]{display:none}
+.final-letter{max-width:390px;margin:18px auto 0;font-size:1rem;line-height:1.65}
+
 /* cover + finale */
 .big{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,9vw,3.6rem);color:var(--berry);line-height:1.1}
 .sub{margin-top:12px;font-size:1.05rem;line-height:1.7}
@@ -80,4 +104,11 @@ button.no.runner{position:fixed;z-index:50;transition:left .25s,top .25s}
 
 @media (prefers-reduced-motion:reduce){
   .page{animation:none}.petal{display:none}.seal,.env-tap{animation:none}
+}
+
+@media (max-width:480px){
+  .game-card{padding:16px}
+  .parking-grid{gap:4px;border-width:5px;width:min(calc(100% - 42px),318px)}
+  .parking-bus{font-size:.58rem}
+  .final-letter{font-size:.96rem}
 }

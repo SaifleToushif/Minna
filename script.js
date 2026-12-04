@@ -12,6 +12,7 @@ const PAGES = [
   {video:'clip3.mp4', poster:'clip3.jpg', title:'Just us being us', text:'No filters needed. This is the Minna I love most.', q:'Are we the cutest couple ever?'},
   {img:'boat.jpg', title:'Wind in your hair', text:'Water, sky, a red rose, and you. I would sail anywhere with you, Mari Jaan.', q:'Do you admit I am right about almost everything?', tricky:true},
   {img:'pearls.jpg', title:'My forever Minna', text:'Pearls in your ears, love in your eyes. Since 2018 you have been my favourite person, and nothing has changed.', q:'Will you stay mine, always?'},
+  {game:true},
   {finale:true}
 ];
 const NO_MSGS = ['Meri jaan, dil toh Yes keh raha hai na? 💖','Bht acha try ki, meri jaan. Ab Yes dabao na!','Hehe, mera wala button try karo, meri jaan.','No aaj chhutti par hai. Pink wala button dabao!','Meri jaan, surprise ke liye Yes pe click karo.'];
@@ -52,6 +53,21 @@ function render(i){
     inner=`<div class="card"><div class="big">Will you keep choosing me, forever?</div>
       <p class="sub">Every year with you is my favourite one, Minna, Mari Jaan, Kuchu Puchu, Sunululu. Whatever name I call you, it always means the same: my whole heart.</p>
       <div class="btns"><button class="yes">Yes, forever</button><button class="no">No</button></div><div class="toast"></div></div>`;
+  } else if(p.game){
+    inner=`<div class="card game-card">
+      <div class="title">One last little challenge</div>
+      <p class="text game-intro">A message Saif wrote straight from his heart is waiting at the end. Help the red bus find the exit, and it is yours to read.</p>
+      <div class="parking-heading"><span>Parking puzzle</span><span class="move-count">Moves: <b>0</b></span></div>
+      <div class="parking-grid" role="group" aria-label="Bus parking puzzle"></div>
+      <p class="game-status" role="status">Tap a bus to select it, then use the arrows to move it along its lane. Clear the red bus's path to the exit.</p>
+      <div class="parking-controls" aria-label="Move selected bus">
+        <button type="button" data-direction="up" aria-label="Move up">↑</button>
+        <button type="button" data-direction="left" aria-label="Move left">←</button>
+        <button type="button" data-direction="down" aria-label="Move down">↓</button>
+        <button type="button" data-direction="right" aria-label="Move right">→</button>
+      </div>
+      <button type="button" class="read-message" hidden>Read Saif's message</button>
+    </div>`;
   } else {
     inner=`<div class="card"><div class="frame">${mediaHTML(p)}</div>
       <div class="title">${p.title}</div><p class="text">${p.text}</p>
@@ -61,12 +77,96 @@ function render(i){
   stage.innerHTML=`<section class="page">${inner}</section>`;
   window.scrollTo({top:0});
   const yes=stage.querySelector('.yes'), no=stage.querySelector('.no'), toast=stage.querySelector('.toast');
+  if(p.game){setupParkingPuzzle(i);return;}
   yes.addEventListener('click',()=>{
-    if(p.finale){celebrate();stage.querySelector('.card').innerHTML=`<div class="big">Happy Anniversary,<br>my Minna</div><p class="sub">I love you today, tomorrow and always.<br>Forever yours,<br><b>Saif</b></p>`;bar.style.width='100%';}
+    if(p.finale){celebrate();stage.querySelector('.card').innerHTML=`<div class="big">Happy Anniversary,<br>my Minna</div><p class="sub final-letter">Minna, you are the calm in my chaos, the laugh I look for in every room, and the home my heart keeps choosing.<br><br>Since 2018, every ordinary day beside you has become a memory I treasure. If life gave me a thousand beginnings, I would still find you and choose you in every one.<br><br>Thank you for being my favourite part of this life. I love you today, tomorrow, and in every tomorrow after that.<br><br>Forever yours,<br><b>Saif</b></p>`;bar.style.width='100%';}
     else render(i+1);
   });
   if(p.tricky) makeRunner(no,yes,toast); else
     no.addEventListener('click',()=>{toast.textContent=NO_MSGS[Math.random()*NO_MSGS.length|0];no.classList.remove('shake');void no.offsetWidth;no.classList.add('shake');});
+}
+
+function setupParkingPuzzle(pageIndex){
+  const board=stage.querySelector('.parking-grid');
+  const status=stage.querySelector('.game-status');
+  const moveCount=stage.querySelector('.move-count b');
+  const readMessage=stage.querySelector('.read-message');
+  const cars=[
+    {id:'love-bus',label:'LOVE',axis:'h',row:2,col:0,len:2,color:'love-bus'},
+    {id:'blue-bus',label:'BUS',axis:'v',row:1,col:2,len:2,color:'blue-bus'},
+    {id:'pink-bus',label:'MINNA',axis:'h',row:0,col:1,len:2,color:'pink-bus'},
+    {id:'green-bus',label:'BUS',axis:'v',row:1,col:4,len:2,color:'green-bus'}
+  ];
+  let selectedId=null, moves=0, complete=false;
+
+  function drawBoard(){
+    board.replaceChildren();
+    for(let row=0;row<6;row++) for(let col=0;col<6;col++){
+      const cell=document.createElement('span');
+      cell.className='parking-cell';
+      cell.style.gridRow=String(row+1);
+      cell.style.gridColumn=String(col+1);
+      board.appendChild(cell);
+    }
+    cars.filter(car=>!car.exited).forEach(car=>{
+      const bus=document.createElement('button');
+      bus.type='button';
+      bus.className=`parking-bus ${car.color}${car.id===selectedId?' selected':''}`;
+      bus.textContent=car.label;
+      bus.setAttribute('aria-label',`${car.id==='love-bus'?'Red love bus':car.label.toLowerCase()}, ${car.axis==='h'?'horizontal':'vertical'}`);
+      bus.setAttribute('aria-pressed',String(car.id===selectedId));
+      bus.style.gridRow=car.axis==='h'?`${car.row+1} / span 1`:`${car.row+1} / span ${car.len}`;
+      bus.style.gridColumn=car.axis==='h'?`${car.col+1} / span ${car.len}`:`${car.col+1} / span 1`;
+      bus.addEventListener('click',()=>{
+        selectedId=car.id;
+        status.textContent=car.id==='love-bus'?'This is your bus. Clear the lane, then drive it to the exit.':'Selected. Move this bus along its lane to clear the red bus’s path.';
+        drawBoard();
+      });
+      board.appendChild(bus);
+    });
+  }
+
+  function moveSelected(direction){
+    if(complete) return;
+    const car=cars.find(item=>item.id===selectedId);
+    if(!car){status.textContent='Tap a bus first, then choose an arrow.';return;}
+    const horizontal=direction==='left'||direction==='right';
+    if((car.axis==='h')!==horizontal){status.textContent='This bus can only move along its lane.';return;}
+    const delta=direction==='left'?-1:direction==='right'?1:direction==='up'?-1:1;
+    const nextRow=car.row+(car.axis==='v'?delta:0);
+    const nextCol=car.col+(car.axis==='h'?delta:0);
+    for(let offset=0;offset<car.len;offset++){
+      const row=car.axis==='h'?nextRow:nextRow+offset;
+      const col=car.axis==='h'?nextCol+offset:nextCol;
+      if(row<0||row>=6||col<0||col>=6){
+        if(car.id==='love-bus'&&direction==='right'&&col>=6){
+          car.exited=true;
+          complete=true;
+          moves++;
+          moveCount.textContent=String(moves);
+          status.textContent='You did it, Minna! The way is clear, and Saif’s message is waiting for you. 💗';
+          readMessage.hidden=false;
+          drawBoard();
+          return;
+        }
+        status.textContent='That bus cannot leave the parking area.';
+        return;
+      }
+      const blocker=cars.find(other=>other.id!==car.id&&!other.exited&&Array.from({length:other.len},(_,n)=>({
+        row:other.axis==='h'?other.row:other.row+n,
+        col:other.axis==='h'?other.col+n:other.col
+      })).some(cell=>cell.row===row&&cell.col===col));
+      if(blocker){status.textContent='Another bus is in the way. Move it first.';return;}
+    }
+    car.row=nextRow;car.col=nextCol;moves++;
+    moveCount.textContent=String(moves);
+    status.textContent=car.id==='love-bus'?'Keep going, the exit is just ahead!':'Nice move. Keep clearing the red bus’s lane.';
+    drawBoard();
+  }
+
+  drawBoard();
+  stage.querySelectorAll('.parking-controls button').forEach(button=>button.addEventListener('click',()=>moveSelected(button.dataset.direction)));
+  readMessage.addEventListener('click',()=>render(pageIndex+1));
 }
 
 function makeRunner(no,yes,toast){
