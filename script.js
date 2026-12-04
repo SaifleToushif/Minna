@@ -1,10 +1,10 @@
 const PAGES = [
   {cover:true},
-  {img:'school.jpg', title:'Little Minna', text:'Long before I knew you, the world already had this smile in it. I am so glad it found its way to me.', q:'Can I say this smile was meant for me?'},
-  {img:'henna.jpg', title:'Shy cheeks, henna hands', text:'Mary Jan, you hide your face and I fall again. Every single time.', q:'Do you know how beautiful you look here?'},
+  {img:'school.jpg', title:'Little Minna', text:'Long before I knew you only your Height is still same as before, the world already had this smile in it. I am so glad it found its way to me.', q:'Can I say this smile was meant for me?'},
+  {img:'henna.jpg', title:'Shy cheeks, henna hands', text:'Mari Jaan, you hide your face and I fall again. Every single time.', q:'Tumko pata hai kya sunder dikhti hai tum itni mst?'},
   {img:'celebration.jpg', title:'My colourful girl', text:'Pink, yellow, and you lost in the music. The whole room was blurry except you.', q:'Be honest: am I your favourite person in the whole world?', tricky:true},
   {video:'clip1.mp4', poster:'clip1.jpg', title:'A moving memory', text:'Some moments are too sweet for a still photo, Kuchu Kuchu. So I kept this one alive.', q:'Will you watch this again and smile?'},
-  {img:'mirror.jpg', title:'Us, in a mirror', text:'Me standing close, you hiding behind the phone. This is my favourite place to be.', q:'Can I stand this close to you forever?'},
+  {img:'mirror.jpg', title:'Us, Dekh kya lagte hai humlog meri jaan', text:'Me standing close, you hiding behind the phone itni choti see hai ki chup jati  hai tum. This is my favourite place to be.', q:'Can I stand this close to you forever?'},
   {img:'night.jpg', title:'Night light, Minna', text:'Even in the dark you glow. I never need a lamp when you are around.', q:'Do you know you are my light?'},
   {video:'clip2.mp4', poster:'clip2.jpg', title:'Little bit of us', text:'A few seconds, but my heart replays them all day, Sunululu.', q:'Promise you will keep annoying me for the next 50 years?', tricky:true},
   {img:'dinner.jpg', title:'Dinner, you and me', text:'Good food is nice. Your head on my shoulder is better.', q:'Another dinner date soon?'},
@@ -50,7 +50,7 @@ function render(i){
       <div class="btns"><button class="yes">Yes</button><button class="no">No</button></div><div class="toast"></div></div>`;
   } else if(p.finale){
     inner=`<div class="card"><div class="big">Will you keep choosing me, forever?</div>
-      <p class="sub">Every year with you is my favourite one, Minna, Mary Jan, Kuchu Kuchu, Sunululu. Whatever name I call you, it always means the same: my whole heart.</p>
+      <p class="sub">Every year with you is my favourite one, Minna, Mari Jaan, Kuchu Puchu, Sunululu. Whatever name I call you, it always means the same: my whole heart.</p>
       <div class="btns"><button class="yes">Yes, forever</button><button class="no">No</button></div><div class="toast"></div></div>`;
   } else {
     inner=`<div class="card"><div class="frame">${mediaHTML(p)}</div>
